@@ -12,6 +12,7 @@ import {
 	fontColors,
 	fontFamilyOptions,
 	fontSizeOptions,
+	OptionType,
 } from 'src/constants/articleProps';
 import { RadioGroup } from 'src/ui/radio-group';
 import { Separator } from 'src/ui/separator';
@@ -24,40 +25,22 @@ export type ArticleParamsForm = {
 
 export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
 	const [isOpen, setIsOpen] = useState(true);
+	const [articleParams, setArticleParams] = useState(defaultArticleState);
 
-	const [fontFamilyOption, setFontFamilyOption] = useState(
-		defaultArticleState.fontFamilyOption
-	);
-	const [fontColor, setFontColor] = useState(defaultArticleState.fontColor);
-	const [backgroundColor, setBackgroundColor] = useState(
-		defaultArticleState.backgroundColor
-	);
-	const [fontSizeOption, setFontSizeOption] = useState(
-		defaultArticleState.fontSizeOption
-	);
-
-	const [contentWidth, setContentWidth] = useState(
-		defaultArticleState.contentWidth
-	);
+	const handleChange = (
+		key: keyof typeof defaultArticleState,
+		value: OptionType
+	) => {
+		setArticleParams((prev) => ({ ...prev, [key]: value }));
+	};
 
 	const handleSubmit = (ev: FormEvent) => {
 		ev.preventDefault();
-		setArticleTypes({
-			fontFamilyOption,
-			fontColor,
-			backgroundColor,
-			fontSizeOption,
-			contentWidth,
-		});
+		setArticleTypes(articleParams);
 		setIsOpen(false);
 	};
 
 	const handleReset = () => {
-		setFontFamilyOption(defaultArticleState.fontFamilyOption);
-		setFontColor(defaultArticleState.fontColor);
-		setBackgroundColor(defaultArticleState.backgroundColor);
-		setFontSizeOption(defaultArticleState.fontSizeOption);
-		setContentWidth(defaultArticleState.contentWidth);
 		setArticleTypes(defaultArticleState);
 	};
 
@@ -72,23 +55,23 @@ export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
 					onReset={handleReset}>
 					<div className={styles.topContainer}>
 						<Select
-							selected={fontFamilyOption}
-							onChange={setFontFamilyOption}
+							selected={articleParams.fontFamilyOption}
+							onChange={(val) => handleChange('fontFamilyOption', val)}
 							options={fontFamilyOptions}
 							title='Шрифт'
 						/>
 
 						<RadioGroup
-							name={fontSizeOption.title}
+							name={articleParams.fontSizeOption.title}
+							selected={articleParams.fontSizeOption}
+							onChange={(val) => handleChange('fontSizeOption', val)}
 							options={fontSizeOptions}
-							selected={fontSizeOption}
 							title='Размер шрифта'
-							onChange={setFontSizeOption}
 						/>
 
 						<Select
-							selected={fontColor}
-							onChange={setFontColor}
+							selected={articleParams.fontColor}
+							onChange={(val) => handleChange('fontColor', val)}
 							options={fontColors}
 							title='Цвет шрифта'
 						/>
@@ -96,15 +79,15 @@ export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
 						<Separator />
 
 						<Select
-							selected={backgroundColor}
-							onChange={setBackgroundColor}
+							selected={articleParams.backgroundColor}
+							onChange={(val) => handleChange('backgroundColor', val)}
 							options={backgroundColors}
 							title='Цвет фона'
 						/>
 
 						<Select
-							selected={contentWidth}
-							onChange={setContentWidth}
+							selected={articleParams.contentWidth}
+							onChange={(val) => handleChange('contentWidth', val)}
 							options={contentWidthArr}
 							title='Ширина контента'
 						/>
