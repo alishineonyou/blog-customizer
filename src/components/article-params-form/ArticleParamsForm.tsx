@@ -25,22 +25,24 @@ export type ArticleParamsForm = {
 
 export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
 	const [isOpen, setIsOpen] = useState(true);
-	const [articleParams, setArticleParams] = useState(defaultArticleState);
+	const [formArticleParams, setFormArticleParams] =
+		useState(defaultArticleState);
 
 	const handleChange = (
 		key: keyof typeof defaultArticleState,
 		value: OptionType
 	) => {
-		setArticleParams((prev) => ({ ...prev, [key]: value }));
+		setFormArticleParams((prev) => ({ ...prev, [key]: value }));
 	};
 
 	const handleSubmit = (ev: FormEvent) => {
 		ev.preventDefault();
-		setArticleTypes(articleParams);
+		setArticleTypes(formArticleParams);
 		setIsOpen(false);
 	};
 
 	const handleReset = () => {
+		setFormArticleParams(defaultArticleState);
 		setArticleTypes(defaultArticleState);
 	};
 
@@ -55,22 +57,22 @@ export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
 					onReset={handleReset}>
 					<div className={styles.topContainer}>
 						<Select
-							selected={articleParams.fontFamilyOption}
+							selected={formArticleParams.fontFamilyOption}
 							onChange={(val) => handleChange('fontFamilyOption', val)}
 							options={fontFamilyOptions}
 							title='Шрифт'
 						/>
 
 						<RadioGroup
-							name={articleParams.fontSizeOption.title}
-							selected={articleParams.fontSizeOption}
+							name={formArticleParams.fontSizeOption.title}
+							selected={formArticleParams.fontSizeOption}
 							onChange={(val) => handleChange('fontSizeOption', val)}
 							options={fontSizeOptions}
 							title='Размер шрифта'
 						/>
 
 						<Select
-							selected={articleParams.fontColor}
+							selected={formArticleParams.fontColor}
 							onChange={(val) => handleChange('fontColor', val)}
 							options={fontColors}
 							title='Цвет шрифта'
@@ -79,14 +81,14 @@ export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
 						<Separator />
 
 						<Select
-							selected={articleParams.backgroundColor}
+							selected={formArticleParams.backgroundColor}
 							onChange={(val) => handleChange('backgroundColor', val)}
 							options={backgroundColors}
 							title='Цвет фона'
 						/>
 
 						<Select
-							selected={articleParams.contentWidth}
+							selected={formArticleParams.contentWidth}
 							onChange={(val) => handleChange('contentWidth', val)}
 							options={contentWidthArr}
 							title='Ширина контента'
