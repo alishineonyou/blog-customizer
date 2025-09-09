@@ -24,7 +24,7 @@ export type ArticleParamsForm = {
 };
 
 export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
-	const [isOpen, setIsOpen] = useState(true);
+	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [formArticleParams, setFormArticleParams] =
 		useState(defaultArticleState);
 
@@ -38,7 +38,7 @@ export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
 	const handleSubmit = (ev: FormEvent) => {
 		ev.preventDefault();
 		setArticleTypes(formArticleParams);
-		setIsOpen(false);
+		setIsMenuOpen(false);
 	};
 
 	const handleReset = () => {
@@ -48,9 +48,14 @@ export const ArticleParamsForm = ({ setArticleTypes }: ArticleParamsForm) => {
 
 	return (
 		<>
-			<ArrowButton isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
+			<ArrowButton
+				isOpen={isMenuOpen}
+				onClick={() => setIsMenuOpen(!isMenuOpen)}
+			/>
 			<aside
-				className={cn(styles.container, { [styles.container_open]: isOpen })}>
+				className={cn(styles.container, {
+					[styles.container_open]: isMenuOpen,
+				})}>
 				<form
 					className={styles.form}
 					onSubmit={handleSubmit}
